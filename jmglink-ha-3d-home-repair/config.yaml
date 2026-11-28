@@ -1,0 +1,50 @@
+name: JMGLink HA 3D Home 修复版
+version: 0.1.5.48.6
+slug: jmglink_ha_3d_home_repair
+description: 3D 户型图可视化与控制中心修复版，支持完整设计备份导入
+url: https://github.com/l799766022-source/jmglink-ha-3d-home-source
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/l799766022-source/jmglink-ha-3d-home-custom
+startup: application
+boot: auto
+init: false
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:home-automation
+panel_title: 3D Home 修复版
+panel_admin: false
+homeassistant_api: true
+ports:
+  8099/tcp: null
+  8102/tcp: null
+ports_description:
+  8099/tcp: 网页直连（可选，Ingress无需开放）
+  8102/tcp: MCP独立接口（启用后映射至可用宿主端口）
+map:
+  - type: addon_config
+    read_only: false
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+options:
+  resource_center_url: ""
+  mcp_enabled: false
+  mcp_public_port: 8112
+  log_level: info
+  external_access: false
+  node_max_old_space_mb: 512
+  nice_level: 10
+  resource_log_interval_minutes: 5
+schema:
+  resource_center_url: str?
+  mcp_enabled: bool
+  mcp_public_port: port
+  log_level: list(trace|debug|info|warning|error)
+  external_access: bool
+  node_max_old_space_mb: int(128,512)
+  nice_level: int(0,19)
+  resource_log_interval_minutes: int(0,60)
